@@ -40,4 +40,5 @@ jobs:
         with:
           name: UniAdmission-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
           

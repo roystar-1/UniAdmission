@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "317061638717",
+    "project_id": "vorti-sohayika",
+    "storage_bucket": "vorti-sohayika.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317061638717:android:753e58e6da070b7cf71854",
+        "android_client_info": {
+          "package_name": "com.example.uniadmission"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCIuQDvBdWLZKwiniumbsL32i5iyEztwc4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

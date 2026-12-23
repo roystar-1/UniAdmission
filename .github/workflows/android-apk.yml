@@ -1,4 +1,3 @@
-
 name: Build UniAdmission APK
 
 on:
@@ -27,7 +26,52 @@ jobs:
           channel: stable
 
       - name: Create Android platform
-        run: flutter create . --platforms=android
+        run: flutter create --platforms=android --project-name uniadmission .
+
+      - name: Add Firebase configuration
+        run: |
+          test -f google-services.json
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+
+      - name: Configure Google Services plugin
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          settings = next((p for p in [
+              Path("android/settings.gradle.kts"),
+              Path("android/settings.gradle")
+          ] if p.exists()), None)
+
+          app = next((p for p in [
+              Path("android/app/build.gradle.kts"),
+              Path("android/app/build.gradle")
+          ] if p.exists()), None)
+
+          if settings is None or app is None:
+              raise SystemExit("Android Gradle files not found")
+
+          s = settings.read_text()
+          a = app.read_text()
+
+          if "com.google.gms.google-services" not in s:
+              if settings.suffix == ".kts":
+                  line = '    id("com.google.gms.google-services") version "4.4.4" apply false\n'
+              else:
+                  line = "    id 'com.google.gms.google-services' version '4.4.4' apply false\n"
+              s = s.replace("plugins {", "plugins {\n" + line, 1)
+
+          if "com.google.gms.google-services" not in a:
+              if app.suffix == ".kts":
+                  line = '    id("com.google.gms.google-services")\n'
+              else:
+                  line = "    id 'com.google.gms.google-services'\n"
+              a = a.replace("plugins {", "plugins {\n" + line, 1)
+
+          settings.write_text(s)
+          app.write_text(a)
+          PY
 
       - name: Get dependencies
         run: flutter pub get
@@ -40,5 +84,3 @@ jobs:
         with:
           name: UniAdmission-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
-          

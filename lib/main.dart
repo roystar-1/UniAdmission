@@ -1,10 +1,15 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 const feedUrl = String.fromEnvironment('UNIVERSITY_FEED_URL');
 
-void main() => runApp(const UniAdmissionApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(const UniAdmissionApp());
+}
 
 class UniAdmissionApp extends StatelessWidget {
   const UniAdmissionApp({super.key});
